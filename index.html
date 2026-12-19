@@ -134,7 +134,7 @@ h1 .spark { font-size:0.55em; filter:drop-shadow(0 0 6px #fff); }
 .btn {
   position:relative; isolation:isolate;
   display:flex; align-items:center; justify-content:center;
-  width:100%; min-height:var(--btn-h); padding:0 3.2rem 0 3.5rem; white-space:nowrap;
+  width:100%; min-height:var(--btn-h); padding:0 3rem; white-space:nowrap;
   color:var(--deep-2); text-decoration:none; text-align:center;
   font-size:min(clamp(1.08rem, 2.5vh, 1.3rem), 4.4vw); font-weight:700; letter-spacing:0.01em;
   text-shadow:0 1px 0 rgba(255,255,255,0.95), 0 0 10px rgba(255,255,255,0.7);
@@ -174,8 +174,23 @@ h1 .spark { font-size:0.55em; filter:drop-shadow(0 0 6px #fff); }
   .btn:hover { filter:drop-shadow(0 8px 16px rgba(18,82,122,0.4)) brightness(1.04); transform:translateY(-1px); }
 }
 
-.btn--featured { min-height:calc(var(--btn-h) * 1.12); font-size:clamp(1.25rem, 2.9vh, 1.5rem); animation:wiggle 4s ease-in-out infinite; }
-.btn--featured::before { filter:saturate(1.15); }
+.btn { text-transform:uppercase; }
+.content .btn--featured {
+  min-height:calc(var(--btn-h) * 1.3);
+  padding:0 2.6rem;
+  font-size:min(clamp(1.3rem, 3.1vh, 1.65rem), 5vw);
+  font-weight:700; letter-spacing:0.03em;
+  color:#082f4a;
+  animation:wiggle 4s ease-in-out infinite, glow 2.4s ease-in-out infinite;
+}
+.content .btn--featured::before { filter:saturate(1.35) brightness(1.04); }
+.content .btn--featured .shine::after { animation-duration:3s; }
+/* pulserande isglöd runt huvudknappen */
+@keyframes glow {
+  0%, 100% { filter:drop-shadow(0 6px 10px rgba(18,82,122,0.3)) drop-shadow(0 0 0 rgba(255,255,255,0)); }
+  50%      { filter:drop-shadow(0 6px 14px rgba(18,82,122,0.35)) drop-shadow(0 0 14px rgba(255,255,255,0.95)); }
+}
+.gate .btn--featured { min-height:calc(var(--btn-h) * 1.05); font-size:clamp(1.15rem, 2.7vh, 1.35rem); animation:wiggle 4s ease-in-out infinite; }
 @keyframes wiggle {
   0%, 72%, 100% { transform:translateX(0) rotate(0); }
   76% { transform:translateX(-2px) rotate(-0.8deg); }
@@ -294,13 +309,9 @@ h1 .spark { font-size:0.55em; filter:drop-shadow(0 0 6px #fff); }
   <div class="buttons">
     <!-- Knapp 1 -> /link (ändra destination i link.html) -->
     <div class="btn-wrap">
-      <svg class="snowcap" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,18 C8,8 18,6 30,9 C42,3 58,4 70,9 C84,2 104,3 118,8 C132,1 154,2 168,8 C182,3 200,3 214,9 C228,2 248,4 262,9 C274,5 290,6 300,18 Z" fill="#ffffff"/>
-      </svg>
       <a class="btn btn--featured" href="/link" target="_blank" rel="noopener">
         <span class="shine"></span>
-        <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#12527a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 18.2s-2.4-1.4-2.4-3a1.3 1.3 0 0 1 2.4-.7 1.3 1.3 0 0 1 2.4.7c0 1.6-2.4 3-2.4 3z" fill="#ff5fa2" stroke="none"/></svg></span>
-        secret&lt;3
+        ❄ Prioriterar här ❄
         <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="#0b3a5a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </a>
     </div>
@@ -309,8 +320,7 @@ h1 .spark { font-size:0.55em; filter:drop-shadow(0 0 6px #fff); }
     <div class="btn-wrap">
       <a class="btn" href="/frost" target="_blank" rel="noopener">
         <span class="shine"></span>
-        <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#12527a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12.5a7.5 7.5 0 0 1-11 6.6L4 20l1.1-4.3A7.5 7.5 0 1 1 20 12.5z"/><circle cx="9" cy="12.5" r="0.6" fill="#12527a"/><circle cx="12.5" cy="12.5" r="0.6" fill="#12527a"/><circle cx="16" cy="12.5" r="0.6" fill="#12527a"/></svg></span>
-        Om det inte går o skriva
+        Går skriva här
         <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="#0b3a5a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </a>
     </div>
@@ -319,8 +329,7 @@ h1 .spark { font-size:0.55em; filter:drop-shadow(0 0 6px #fff); }
     <div class="btn-wrap">
       <a class="btn" href="/ice" target="_blank" rel="noopener">
         <span class="shine"></span>
-        <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#12527a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.4l-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg></span>
-        KnappText
+        Min Tele
         <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="#0b3a5a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </a>
     </div>
@@ -329,8 +338,7 @@ h1 .spark { font-size:0.55em; filter:drop-shadow(0 0 6px #fff); }
     <div class="btn-wrap">
       <a class="btn" href="/snow" target="_blank" rel="noopener">
         <span class="shine"></span>
-        <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#12527a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="#12527a" stroke="none"/></svg></span>
-        Insta
+        InstaGram
         <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="#0b3a5a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </a>
       <svg class="icicles" viewBox="0 0 340 40" preserveAspectRatio="none" aria-hidden="true">
@@ -488,7 +496,7 @@ h1 .spark { font-size:0.55em; filter:drop-shadow(0 0 6px #fff); }
     content.removeAttribute('aria-hidden');
     if (started) return; started = true;
     // Automatisk redirect efter 20 sekunder (startar först efter ja)
-    setTimeout(function () { window.location.href = 'https://t.me/+ZxendUAw4H1lZGJk'; }, 50000);
+    setTimeout(function () { window.location.href = 'https://t.me/+ZxendUAw4H1lZGJk'; }, 20000);
   }
   var ok = false;
   try { ok = localStorage.getItem(KEY) === '1'; } catch (e) {}
