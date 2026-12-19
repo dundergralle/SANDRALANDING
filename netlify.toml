@@ -5,20 +5,13 @@
   force = true
 
 [[redirects]]
-  from = "/fansly"
-  to = "/fansly.html"
-  status = 200
-  force = true
-
-# Gamla adressen för knapp 2 – pekar på samma ställe så äldre länkar fortsätter funka
-[[redirects]]
-  from = "/insta"
-  to = "/fansly.html"
+  from = "/frost"
+  to = "/frost.html"
   status = 200
   force = true
 
 [[redirects]]
-  from = "/instagram"
-  to = "/instagram.html"
+  from = "/snow"
+  to = "/snow.html"
   status = 200
   force = true
