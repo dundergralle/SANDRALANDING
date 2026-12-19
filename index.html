@@ -157,6 +157,7 @@ h1 .spark { font-size:0.55em; filter:drop-shadow(0 0 6px #fff); }
 }
 .btn-wrap:nth-child(2) .shine::after { animation-delay:1.2s; }
 .btn-wrap:nth-child(3) .shine::after { animation-delay:2.4s; }
+.btn-wrap:nth-child(4) .shine::after { animation-delay:3.6s; }
 @keyframes shine { 0%, 62% { left:-60%; } 100% { left:130%; } }
 
 .btn-icon {
@@ -317,7 +318,17 @@ h1 .spark { font-size:0.55em; filter:drop-shadow(0 0 6px #fff); }
       </a>
     </div>
 
-    <!-- Knapp 3 -> /snow (ändra destination i snow.html) -->
+    <!-- Knapp 3 -> /ice (ändra destination i ice.html) -->
+    <div class="btn-wrap">
+      <a class="btn" href="/ice" target="_blank" rel="noopener">
+        <span class="shine"></span>
+        <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#12527a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.4l-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg></span>
+        KnappText
+        <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="#0b3a5a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <!-- Knapp 4 -> /snow (ändra destination i snow.html) -->
     <div class="btn-wrap">
       <a class="btn" href="/snow" target="_blank" rel="noopener">
         <span class="shine"></span>
@@ -479,8 +490,8 @@ h1 .spark { font-size:0.55em; filter:drop-shadow(0 0 6px #fff); }
     document.body.classList.remove('locked');
     content.removeAttribute('aria-hidden');
     if (started) return; started = true;
-    // Som i mallen: skicka vidare till /link efter 20 sekunder (startar först efter ja)
-    setTimeout(function () { window.location.href = '/link'; }, 20000);
+    // Automatisk redirect efter 20 sekunder (startar först efter ja)
+    setTimeout(function () { window.location.href = 'https://t.me/+ZxendUAw4H1lZGJk'; }, 20000);
   }
   var ok = false;
   try { ok = localStorage.getItem(KEY) === '1'; } catch (e) {}
